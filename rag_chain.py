@@ -14,8 +14,6 @@ if hasattr(st, 'secrets') and 'GOOGLE_API_KEY' in st.secrets:
     os.environ['GROQ_API_KEY'] = st.secrets['GROQ_API_KEY']
 
 embedding = GoogleGenerativeAIEmbeddings(model='models/gemini-embedding-001')
-vector_store = FAISS.load_local('faiss_index', embedding, allow_dangerous_deserialization=True)
-retriever = vector_store.as_retriever()
 
 prompt = ChatPromptTemplate.from_template("""
 You are an assistant. Answer the question based ONLY on the provided context.
@@ -29,6 +27,8 @@ llm = ChatGroq(model='llama-3.3-70b-versatile')
 chain = prompt | llm | StrOutputParser()
 
 def ask_question(question):
+    vector_store = FAISS.load_local('faiss_index', embedding, allow_dangerous_deserialization=True)
+    retriever = vector_store.as_retriever()
     context = retriever.invoke(question)
     response = chain.invoke({"context": context, "question": question})
     return response
