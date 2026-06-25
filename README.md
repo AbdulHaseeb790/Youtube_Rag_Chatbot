@@ -81,6 +81,19 @@ Groq LLM answers from retrieved context
 ```
 
 ---
+sorry guys
+⚠️ Note: Due to YouTube's IP restrictions on cloud servers, 
+this app works best when run locally. Clone the repo and run 
+streamlit run app.py on your machine.
+
+
+
+
+
+
+
+
+
 
 ## 🚀 Getting Started
 
